@@ -1,0 +1,4 @@
+.header-one table thead >tr> th {
+    background-color: rgb(17, 0, 255) !important;
+    color: white !important;
+}

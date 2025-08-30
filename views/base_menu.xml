@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="real_estate_menu"
+        name="Real Estate"
+        />
+    <menuitem
+        id="properties_menu"
+        name="Properties"
+        parent="real_estate_menu"/>
+
+           <menuitem
+        id="configuration_menu"
+        name="Configuration"
+        parent="real_estate_menu"/>
+
+</odoo>

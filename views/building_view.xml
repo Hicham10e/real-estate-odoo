@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+# This file defines the menu structure and views for the building model in the Real Estate application.
+<record id="building_tree_view" model="ir.ui.view">
+    <field name="name">building.tree</field>
+    <field name="model">building</field>
+    <field name="arch" type="xml">
+        <tree class="header-one" string="Building" multi_edit="1" edit='1' create='1' delete='1'>
+            <field name="name"/>
+            <field name="number_of_floors"/>
+            <field name="code"/>
+        </tree>
+    </field>
+</record>
+
+
+
+
+# This view defines the search functionality for the building model.
+<record id="building_tree_search" model="ir.ui.view">
+    <field name="name">building.search</field>
+    <field name="model">building</field>
+    <field name="arch" type="xml">
+        <search string="Building">
+        <field name="code" string="Postcode"/>
+      <field name="name" />
+        </search>
+    </field>
+</record>
+
+
+
+
+# This view defines the form layout for creating and editing building records.
+<record id="building_form_view" model="ir.ui.view">
+    <field name="name">building form</field>
+    <field name="model">building</field>
+    <field name="arch" type="xml">
+        <form string="building">
+            <sheet>
+
+            <div class="oe_title">
+                <label for="name"/>
+                <h1>
+                <field name="name" />
+                </h1>
+          
+            </div>
+            <group>
+                <group string="building Details">
+                    <field name="code" />
+                    <field name="active"/>
+                  
+                </group>
+                <group string="building Features">
+                    <field name="number_of_floors"/>
+                </group>
+           
+                </group>
+
+            </sheet>
+            <div class="oe_chatter">
+                <field name="message_follower_ids"/>
+                  <field name="activity_ids"/>
+                <field name="message_ids" />
+              
+</div>
+        </form>
+    </field>
+</record>
+
+
+
+
+# This record defines the action to open the building model in a window.
+<record id="building_action" model="ir.actions.act_window">
+    <field name="name">building</field>
+    <field name="res_model">building</field>
+</record>
+ 
+ 
+
+    <menuitem
+        id="building_menu_item"
+        name="Building"
+        parent="properties_menu"
+        action="building_action"
+        />
+
+</odoo>
