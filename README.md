@@ -15,25 +15,29 @@ A comprehensive real estate management application built for Odoo that provides 
 
 ##  Overview
 
-App-One is a powerful real estate management system designed to streamline property operations, client management, and sales processes. Built on Odoo's robust framework, it provides an intuitive interface for managing properties, owners, clients, and building information.
+App-One is a powerful real estate management system designed to streamline property operations, client management, and sales processes. Built on Odoo's robust framework, it provides an intuitive interface for managing properties, owners, clients, and building information, now complete with visually pleasing reports and interactive Kanban boards.
 
 ##  Features
 
 ### Core Functionality
-- **Property Management**: Complete property lifecycle management from listing to sale
-- **Owner Management**: Track property owners with contact information
-- **Client Management**: Manage potential buyers and clients
-- **Building Management**: Handle multi-floor building information
-- **Sales Integration**: Seamless integration with Odoo's sales module
-- **Status Tracking**: Monitor property status (Draft, Pending, Sold)
-- **Validation Rules**: Built-in business logic and constraints
+- **Property Management**: Complete property lifecycle management from listing to sale.
+- **Visual Kanban Board**: Modern, interactive Kanban view for properties displaying dynamic status badges and tags.
+- **Professional Property Reports**: High-quality, beautifully structured QWeb PDF reports acting as property brochures containing specs, financials, and contact details.
+- **Tagging System**: Fast and flexible property categorization using color-coded tags.
+- **Owner Management**: Track property owners with contact information.
+- **Client Management**: Manage potential buyers and clients.
+- **Building Management**: Handle multi-floor building information.
+- **Sales Integration**: Seamless integration with Odoo's sales module.
+- **Status Tracking**: Monitor property status (Draft, Pending, Sold) with colored badges.
+- **Validation Rules**: Built-in business logic and constraints.
 
 ### Advanced Features
-- **Mail Integration**: Full email threading and activity tracking
-- **Data Validation**: Automatic validation of property details
-- **Related Fields**: Smart field relationships for efficient data entry
-- **Unique Constraints**: Prevents duplicate property names
-- **Active/Inactive Records**: Soft delete functionality
+- **Mail Integration**: Full email threading and activity tracking.
+- **Data Validation**: Automatic validation of property details.
+- **Related Fields**: Smart field relationships for efficient data entry.
+- **Unique Constraints**: Prevents duplicate property names.
+- **Active/Inactive Records**: Soft delete functionality.
+- **Role-based Security**: Specialized manager groups to restrict reporting or administrative actions.
 
 ##  Models
 
@@ -58,7 +62,16 @@ The central model for managing real estate properties with comprehensive details
 
 **Relationships:**
 - `owner_id`: Many-to-one relationship with Owner
+- `client_id`: Many-to-one relationship with potential Client
 - `line_ids`: One-to-many relationship with PropertyLine
+- `tag_ids`: Many-to-many relationship with Tags
+
+### Tags Model (`tags`)
+Categorizes properties for quick filtering and visual distinction:
+
+**Key Fields:**
+- `name`: Tag name
+- `color`: UI color indexing
 
 ### Owner Model (`owner`)
 Manages property owner information:
@@ -107,7 +120,7 @@ Extends Odoo's sales module with property-specific functionality:
    ```
 
 3. **Post-Installation**
-   - Configure user access rights
+   - Configure user access rights / security groups
    - Set up initial data if required
    - Verify menu items are visible
 
@@ -118,21 +131,26 @@ Extends Odoo's sales module with property-specific functionality:
 1. **Creating a Property**
    - Navigate to Real Estate > Properties > Create
    - Fill in required fields (name, postcode)
+   - Add tags to quickly classify the property
    - Add optional details (bedrooms, living area, etc.)
    - Set garden orientation if applicable
    - Assign an owner
 
-2. **Property Status Management**
+2. **Property Views & Reports**
+   - Visualize properties through the new **Kanban interface**.
+   - Print a complete, professional **Property Report** directly from the property form view to share with clients.
+
+3. **Property Status Management**
    - **Draft**: Initial state for new properties
    - **Pending**: Property under negotiation
-   - **Sold**: Property has been sold
+   - **Sold**: Property has been sold (highlighted via colored badges)
 
-3. **Property Validation**
+4. **Property Validation**
    - System automatically validates bedroom count (cannot be zero)
    - Ensures unique property names
    - Tracks changes with mail threading
 
-### Managing Owners
+### Managing Owners & Clients
 
 1. **Adding Owners**
    - Navigate to Real Estate > Owners > Create
@@ -166,6 +184,7 @@ The application includes predefined access rights for:
 - Owner management
 - Building management
 - Client management
+- Specific Managerial oversight groups for administrative workflows
 
 ### Customization Options
 - Modify property status options
@@ -175,7 +194,7 @@ The application includes predefined access rights for:
 
 ##  Security
 
-- Role-based access control
+- Role-based access control with explicit constraints on normal vs manager groups
 - Model-level security rules
 - User-specific permissions
 - Audit trail for all changes
@@ -202,7 +221,7 @@ For support and questions:
 
 ---
 
-**Version**: 1.0  
+**Version**: 1.1  
 **Compatibility**: Odoo 16.0+  
 **Author**: App-One Development Team  
-**Last Updated**: 2025 
+**Last Updated**: 2026

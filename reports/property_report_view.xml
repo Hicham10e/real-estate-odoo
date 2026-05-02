@@ -14,37 +14,121 @@
     <template id="property_report_template">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <h2>Property Report</h2>
-                <table class="table table-bordered">
-                    <tr>
-                        <th>Name</th>
-                        <td><t t-esc="o.name"/></td>
-                    </tr>
-                    <tr>
-                        <th>Status</th>
-                        <td><t t-esc="o.status"/></td>
-                    </tr>
-                    <tr>
-                        <th>Price</th>
-                        <td><t t-esc="o.selling_price"/></td>
-                    </tr>
-                    <tr>
-                        <th>Bedrooms</th>
-                        <td><t t-esc="o.bedrooms"/></td>
-                    </tr>
-                    <tr>
-                        <th>Garden</th>
-                        <td><t t-esc="o.garden"/></td>
-                    </tr>
-                    <tr>
-                        <th>Garage</th>
-                        <td><t t-esc="o.garage"/></td>
-                    </tr>
-                    <tr>
-                        <th>Owner</th>
-                        <td><t t-esc="o.owner_id.name"/></td>
-                    </tr>
-                            </table>
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        
+                        <!-- Header Section -->
+                        <div class="row align-items-center mb-4">
+                            <div class="col-8">
+                                <h1 style="color: #2b70b5; margin-bottom: 0;">
+                                    <span t-esc="o.name"/>
+                                </h1>
+                                <h4 class="text-muted mt-2" t-if="o.postcode">
+                                    <i class="fa fa-map-marker"/> <span t-esc="o.postcode"/>
+                                </h4>
+                            </div>
+                            <div class="col-4 text-right">
+                                <span t-if="o.status == 'sold'" class="badge badge-success" style="font-size: 1.5em; padding: 10px; background-color: #28a745; color: white;">Sold</span>
+                                <span t-if="o.status == 'pending'" class="badge badge-warning" style="font-size: 1.5em; padding: 10px; background-color: #ffc107; color: black;">Pending</span>
+                                <span t-if="o.status == 'draft'" class="badge badge-secondary" style="font-size: 1.5em; padding: 10px; background-color: #6c757d; color: white;">Draft</span>
+                            </div>
+                        </div>
+
+                        <!-- Summary Cards -->
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <div style="border: 1px solid #ddd; border-top: 4px solid #2b70b5; border-radius: 5px; padding: 15px; height: 100%;">
+                                    <h5 style="color: #2b70b5;"><i class="fa fa-info-circle"/> Main Information</h5>
+                                    <p class="mb-1"><strong>Available From:</strong> <span t-if="o.date_available" t-esc="o.date_available"/><span t-else="">Immediate</span></p>
+                                    <p class="mb-1"><strong>Bedrooms:</strong> <t t-esc="o.bedrooms"/></p>
+                                    <p class="mb-1"><strong>Living Area:</strong> <t t-esc="o.living_area"/> sqm</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div style="border: 1px solid #ddd; border-top: 4px solid #28a745; border-radius: 5px; padding: 15px; height: 100%;">
+                                    <h5 style="color: #28a745;"><i class="fa fa-money"/> Financials</h5>
+                                    <p class="mb-1" style="font-size: 1.2em;"><strong>Expected:</strong> <span t-esc="o.expected_price"/></p>
+                                    <p class="mb-1" style="font-size: 1.2em;"><strong>Selling:</strong> <span t-esc="o.selling_price"/></p>
+                                    <p t-if="o.difference" class="mb-1 text-muted"><em>Difference: <span t-esc="o.difference"/></em></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Features details -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h3 style="border-bottom: 2px solid #2b70b5; padding-bottom: 5px; color: #333;">Features</h3>
+                                <table class="table table-bordered text-center mt-3">
+                                    <thead style="background-color: #f8f9fa;">
+                                        <tr>
+                                            <th>Facades</th>
+                                            <th>Garage</th>
+                                            <th>Garden</th>
+                                            <th t-if="o.garden">Garden Area</th>
+                                            <th t-if="o.garden_orientation">Orientation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><t t-esc="o.facades"/></td>
+                                            <td><t t-if="o.garage"><i class="fa fa-check text-success"/></t><t t-else=""><i class="fa fa-times text-danger"/></t></td>
+                                            <td><t t-if="o.garden"><i class="fa fa-check text-success"/></t><t t-else=""><i class="fa fa-times text-danger"/></t></td>
+                                            <td t-if="o.garden"><t t-esc="o.garden_area"/> sqm</td>
+                                            <td t-if="o.garden_orientation"><span style="text-transform: capitalize;" t-esc="o.garden_orientation"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="row mb-4" t-if="o.description">
+                            <div class="col-12">
+                                <h3 style="border-bottom: 2px solid #2b70b5; padding-bottom: 5px; color: #333;">Description</h3>
+                                <p style="font-size: 1.1em; line-height: 1.6;"><t t-esc="o.description"/></p>
+                            </div>
+                        </div>
+
+                        <!-- Extra Details / Property Lines -->
+                        <div class="row mb-4" t-if="o.line_ids">
+                            <div class="col-12">
+                                <h3 style="border-bottom: 2px solid #2b70b5; padding-bottom: 5px; color: #333;">Additional Areas</h3>
+                                <table class="table table-striped table-sm mt-3">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 70%;">Description</th>
+                                            <th style="width: 30%;">Area (sqm)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="o.line_ids" t-as="line">
+                                            <td><t t-esc="line.description"/></td>
+                                            <td><t t-esc="line.area"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Contact Details -->
+                        <div class="row mt-4" style="background-color: #f8f9fa; border-radius: 5px; margin: 0; padding: 20px 0;">
+                            <div class="col-6">
+                                <h5 style="color: #555; padding-left: 15px;"><i class="fa fa-user"/> Owner Contact</h5>
+                                <div style="padding-left: 15px;" t-if="o.owner_id.name"><strong t-esc="o.owner_id.name"/></div>
+                                <div style="padding-left: 15px;" t-if="o.owner_phone"><i class="fa fa-phone"/> <span t-esc="o.owner_phone"/></div>
+                                <div style="padding-left: 15px;" t-if="o.owner_address"><i class="fa fa-envelope"/> <span t-esc="o.owner_address"/></div>
+                                <div style="padding-left: 15px;" t-if="not o.owner_id" class="text-muted">No owner assigned.</div>
+                            </div>
+                            <div class="col-6" t-if="o.client_id">
+                                <h5 style="color: #555;"><i class="fa fa-briefcase"/> Client Details</h5>
+                                <div><strong t-esc="o.client_id.name"/></div>
+                            </div>
+                        </div>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
             </t>
         </t>
     </template>

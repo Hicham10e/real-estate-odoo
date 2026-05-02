@@ -9,4 +9,5 @@ class Building(models.Model):
     name = fields.Char(required=True)
     number_of_floors = fields.Integer()
     code = fields.Char()
-    active = fields.Boolean(default=True)
+    active = fields.Boolean(default=True) 
+    

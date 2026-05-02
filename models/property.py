@@ -13,6 +13,7 @@ class Property(models.Model):
     date_available = fields.Date(tracking=True)
     expected_price = fields.Float()
     selling_price = fields.Float(digits=(0, 4))
+    difference = fields.Float(compute='_compute_difference', store=True, readonly=True)
     bedrooms = fields.Integer()
     living_area = fields.Integer()
     facades = fields.Integer()
@@ -29,6 +30,7 @@ class Property(models.Model):
         ('east', 'East'),('west', 'West')])
 
     owner_id = fields.Many2one('owner', string='Owner')
+    client_id = fields.Many2one('client', string='Client')
     owner_phone = fields.Char(related='owner_id.phone', string='Owner Phone',readonly=True)
     owner_address = fields.Char(related='owner_id.address', string='Owner Address', readonly=True)
     active = fields.Boolean(default=True)
@@ -57,6 +59,12 @@ class Property(models.Model):
             for rec in self:
                 print("Setting property to pending:")
                 rec.status = 'pending'
+
+    @api.depends('selling_price', 'expected_price')
+    def _compute_difference(self):
+        for rec in self:
+            rec.difference = rec.selling_price - rec.expected_price
+
 
    # @api.model_create_multi
    # def create(self, vals_list):

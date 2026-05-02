@@ -10,9 +10,16 @@
         name="Properties"
         parent="real_estate_menu"/>
 
-           <menuitem
+    <menuitem
+        id="reporting_menu"
+        name="Reporting"
+        parent="real_estate_menu"/>
+
+    <menuitem
         id="configuration_menu"
         name="Configuration"
-        parent="real_estate_menu"/>
+        parent="real_estate_menu"
+        groups="app-one.group_real_estate_manager"
+        />
 
 </odoo>

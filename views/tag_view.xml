@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tag_tree_view" model="ir.ui.view">
+        <field name="name">tag.tree</field>
+        <field name="model">tags</field>
+        <field name="arch" type="xml">
+            <tree string="Tags">
+                <field name="name"/>
+                <field name="color"/>
+            </tree>
+        </field>
+    </record>
+    <record id="tag_form_view" model="ir.ui.view">
+        <field name="name">tag.form</field>
+        <field name="model">tags</field>
+        <field name="arch" type="xml">
+            <form string="Tag">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="color"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="tag_action" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">tags</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+ 
+    <menuitem
+        id="tag_menu"
+        name="Tags"
+        parent="configuration_menu"
+        action="tag_action"
+        />
+        
+</odoo>

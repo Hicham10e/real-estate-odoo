@@ -1,6 +1,11 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_property,access_property,model_property,,1,1,1,1
-access_owner,access_owner,model_owner,,1,1,1,1
-access_property_line,access_property_line,model_property_line,,1,1,1,1
-access_building,access_building,model_building,,1,1,1,1
-
+access_property_user,access_property_user,model_property,app-one.group_real_estate_user,1,0,0,0
+access_owner_user,access_owner_user,model_owner,app-one.group_real_estate_user,1,0,0,0
+access_property_line_user,access_property_line_user,model_property_line,app-one.group_real_estate_user,1,0,0,0
+access_building_user,access_building_user,model_building,app-one.group_real_estate_user,1,0,0,0
+access_property_manager,access_property_manager,model_property,app-one.group_real_estate_manager,1,1,1,1
+access_owner_manager,access_owner_manager,model_owner,app-one.group_real_estate_manager,1,1,1,1
+access_property_line_manager,access_property_line_manager,model_property_line,app-one.group_real_estate_manager,1,1,1,1
+access_building_manager,access_building_manager,model_building,app-one.group_real_estate_manager,1,1,1,1
+access_tags_user,access_tags_user,model_tags,app-one.group_real_estate_user,1,0,0,0
+access_tags_manager,access_tags_manager,model_tags,app-one.group_real_estate_manager,1,1,1,1
